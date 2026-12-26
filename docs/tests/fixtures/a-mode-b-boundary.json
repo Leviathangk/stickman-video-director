@@ -127,9 +127,9 @@
     "published": {
       "files": {
         "autopilot-production-qa.md": "1f74b8053e11121db4d9ecb68224bd84499c1bfa09117d2282d32e1b315a43c1",
-        "autopilot-runtime.md": "12531974b0c7e43ab16aec5c08179bcf9616335462178c0b95d3b417fa1c2d1e",
+        "autopilot-runtime.md": "5d0ae761e31b8dd695a6a0ef866148c24b0f2ce558a9726ec43ff1e9c4feeab0",
         "autopilot-sound-system.md": "f2798fcc6feab5e6cd3d614d31cc0705db495ef21276356a1b5aff043e284fb2",
-        "autopilot.md": "7c6fb13c6cd97993630be8973d58a35043dd2409957ac01d532ab3fa3f4780a7",
+        "autopilot.md": "063a5a13de58ce9a705bb7eb18bb105b4fab9d35877ccd4eeba9587c623a8759",
         "b-action-review.md": "63d8fb19fe4f2f26e2fa139ce27f8748f6c10f66894c23af492760a0242fff8a",
         "b-art-results.md": "d80f984acdfad9c1a3192b0d7a1d49cd99d20a9b9057ae3132b52180e4438b45",
         "b-audio-library.md": "9ca3a023fbda7cba84406ce6d49f47a89b8b92c13085e6438af7c06354476f15",
@@ -184,7 +184,7 @@
         "b6-dynamic-meme.md": "bb72ff8baa7bfe149c4c2c350cff73e18f5579da140a2b10bd8603f1e782ec07",
         "b6-fast-iteration.md": "1bbc38bdb3edd06c3805479554af1bae3c23bd7530a695c561c84c6f49f75ed1",
         "b6-hong-kong-v90.md": "cd1e642ab78eec006edce50949b0e3d9ff7a3a7c478fdacc59a247f9f889353b",
-        "b6-installed-production.md": "70b0092eb75935352f9f71cf3f66c5f7d6398307e744026a4487672818109569",
+        "b6-installed-production.md": "7088a04e222a36b7db515b196132dedc69f8c37281ac894e380688c563a5a588",
         "b6-motion-review.md": "a933db797cb2ed6d7f5a80a8a0505881cd4133edd948e8967d5eccaff224fdc1",
         "b6-native-formats.md": "f063570f96c9a678d76f990a38ce022d03adab98d9f95441ee08ba306be8879f",
         "b6-puppet-api.md": "78965411eb90f207c106eae369e0118254001b33baba07c35bd2d916f7b7fd54",

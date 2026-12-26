@@ -1,4 +1,4 @@
-"""Fresh default production projects cannot promote copied tests/reference media.
+"""Fresh legacy production projects cannot promote copied tests/reference media.
 
 These are boundary/codec tests, never claims of B6 creative quality. Real new-
 brief drawing, motion and 35-item playback acceptance remain separate evidence.
@@ -20,7 +20,8 @@ class AssetRoles(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp=tempfile.TemporaryDirectory(prefix='b6-role-contract-');cls.addClassCleanup(cls.tmp.cleanup)
         cls.seed=Path(cls.tmp.name)/'seed'
-        subprocess.run(['node',str(ROOT/'scripts/autopilot.mjs'),'init',str(cls.seed),'--style','B6','--ratio','16:9'],check=True,capture_output=True)
+        # This fixture exercises the legacy project format, not the default Studio engine.
+        subprocess.run(['node',str(ROOT/'scripts/autopilot.mjs'),'init',str(cls.seed),'--style','B6', '--engine', 'legacy','--ratio','16:9'],check=True,capture_output=True)
         subprocess.run(['python3',str(ROOT/'scripts/b6_character_example.py'),str(cls.seed)],check=True,capture_output=True)
     def setUp(self):
         self.base=Path(self.tmp.name)/self.id().split('.')[-1]
@@ -182,6 +183,18 @@ def frame(t,c):
         subprocess.run([sys.executable,'-c','pass'],check=True)
         with runtime.authored_process_scope('example-reproduction')():
             subprocess.run([sys.executable,'-c','pass'],check=True)
+    def test_scene_load_reads_declared_source_but_never_probes_bytecode(self):
+        reads = set()
+        scope = runtime.asset_roles().actual_reads_scope(self.base, reads)
+        source = self.base / 'unit_scene.py'
+        source.write_text('value = 42\n')
+        with scope():
+            scene = runtime.module('b6_unit_scene', source)
+        self.assertEqual(scene.value, 42)
+        self.assertEqual(reads, {'unit_scene.py'})
+        with self.assertRaisesRegex(ValueError, 'Declare project-local'):
+            runtime.check_resource_reads({'__pycache__/extra.pyc'}, reads, Path('output'))
+
     def test_media_inventory_covers_all_bundled_b6_media(self):
         helper=runtime.asset_roles()
         for file in (ROOT/'assets/b6').rglob('*'):
