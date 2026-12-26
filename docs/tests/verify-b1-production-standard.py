@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from b1_markdown_links import check_markdown_link
+
 repo = Path(__file__).resolve().parents[2]
 skill = repo / "skills/directing-stickman-videos"
 assets = skill / "assets/b1"
@@ -48,7 +50,7 @@ for doc in (standard, checklist):
     assert "/Users/" not in content and "/var/folders/" not in content
     for relative in re.findall(r"\]\(([^)]+)\)", content):
         if "://" not in relative:
-            local(relative, doc.parent)
+            check_markdown_link(doc, relative, local)
 assert "b1-production-qa.md" in standard.read_text(), "Checklist must be reachable from loaded B1 reference"
 assert common_checklist.name in standard.read_text() and common_checklist.name in checklist.read_text(), "B1 must inherit B common quality separately from its style defaults"
 assert list(skill.rglob("SKILL.md")) == [skill / "SKILL.md"], "Do not create another installable entrypoint"

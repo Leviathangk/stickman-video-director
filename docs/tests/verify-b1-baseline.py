@@ -5,6 +5,8 @@ import json
 import re
 from pathlib import Path
 
+from b1_markdown_links import check_markdown_link
+
 skill = Path(__file__).resolve().parents[2] / "skills/directing-stickman-videos"
 assets = skill / "assets/b1"
 manifest = json.loads((assets / "approved-baseline.json").read_text())
@@ -30,7 +32,7 @@ for item in manifest["evidence"]:
 doc = standard.read_text()
 for relative in re.findall(r"\]\(([^)]+)\)", doc):
     if "://" not in relative:
-        in_skill(relative, standard.parent)
+        check_markdown_link(standard, relative, in_skill)
 entry = (skill / "SKILL.md").read_text()
 assert "references/b1-minimal-handdrawn.md" in entry
 assert manifest["narration_provenance"]["voice"] == "Bodi"
